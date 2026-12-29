@@ -1,0 +1,59 @@
+PHONE PHOTO BACKUP - Windows setup
+=================================
+1. Install Python 3 for Windows from https://www.python.org/downloads/windows/
+   If you already have Python 3 with tkinter, skip this. Include the launcher
+   and Tcl/Tk (the default installation contains tkinter).
+2. Download Google's Windows SDK Platform-Tools ZIP:
+   https://developer.android.com/tools/releases/platform-tools
+   Extract it into this application's folder, so platform-tools\adb.exe is
+   next to PhotoBackup.pyw inside the platform-tools folder. Alternatively,
+   extract it anywhere and browse to adb.exe within the app.
+3. Android (menu names vary): Settings > About phone > Software information. Tap Build number
+   seven times and enter your PIN if requested. Return to Settings > Developer
+   options > USB debugging and turn it on. Connect with a data-capable USB cable,
+   unlock the phone, and accept the USB debugging authorisation prompt on your
+   trusted laptop. Select File transfer if prompted. If Samsung Auto Blocker
+   blocks USB debugging, do not disable it unless you are comfortable with
+   the security implications; turn it back on immediately after the backup.
+4. Extract all files from the app ZIP (do not run inside the ZIP). Double-click
+   Start_PhotoBackup.bat. If you already installed Python, PhotoBackup.pyw can
+   also be opened directly with Python. No additional Python packages needed.
+5. Add ALL existing photo backup folders: e.g. Pictures, archives organised
+   by year or event, and any connected external drives. Avoid selecting an
+   entire system drive unless necessary; use your personal backup folders.
+6. Choose a destination with enough free space. It may be an external HDD.
+7. Click Scan and compare. It reads accessible media files from the phone and
+   hashes them on the phone itself. It checks same-size files in your selected
+   laptop folders using SHA-256. No photos are transferred or deleted yet.
+8. Review the counts, warnings and CSV if desired. MISSING means no identical
+   readable laptop file was found in the chosen folders at scan time. The app
+   copies one representative if the same missing content exists on the phone
+   multiple times. UNREADABLE means it could not verify the phone file. Warnings
+   can indicate folders or files were skipped. Do not treat them as backed up.
+9. Click Copy missing files and confirm. A new PhoneBackup_* folder is created
+   inside your chosen destination. Files retain the phone-relative folder
+   structure where possible. Each copy is verified against the scanned SHA-256
+   before it is marked COPIED. A CSV report is saved there. Existing originals
+   are never deleted or overwritten. If a copy fails, it remains MISSING;
+   check the warnings and rescan/retry. If interrupted, rerun the scan and include
+   the new backup folder among existing backup folders.
+10. When done, disconnect the phone and turn off USB debugging. You can revoke
+    USB debugging authorisations in Developer options as well.
+
+SCOPE AND LIMITATIONS
+- Works on accessible shared Android internal storage (/sdcard). Scans common
+  photo and video extensions recursively, excluding hidden paths and restricted
+  Android/data and Android/obb directories. Includes accessible Android/media
+  (e.g. WhatsApp). Does not scan cloud-only photos, Secure Folder, app-private
+  storage or separate SD cards.
+- Matches exact bytes, not visual similarity. Edited/compressed photos or those
+  with changed metadata may be copied as different files. Original files that
+  only have a different name or directory are recognised.
+- Phone hashes can take time, particularly with long videos. No photo content
+  is transmitted during the scan; only filenames, sizes and checksums. No cloud.
+- The comparison is a snapshot. Keep files unchanged during scan and copy.
+  Do NOT delete anything from the phone based only on the report. Spot-check
+  the backup and retain another independent backup for irreplaceable files.
+- The script is designed for recent Android and Windows with Python 3. It has
+  been tested with simulated ADB responses and local test files, not a physical
+  Samsung phone. If it encounters errors, leave the original files untouched.
