@@ -2,6 +2,7 @@
 
 **A local-first tool for recovering, deduplicating and verifying personal photo and video archives.**
 
+[![Tests](https://github.com/bogdan-astrohub/photo-archive-toolkit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/bogdan-astrohub/photo-archive-toolkit/actions/workflows/tests.yml)
 
 Phone migrations and scattered backups can leave identical files under different names, gaps in photo collections, and unclear provenance. This project approaches that problem as a data-integrity and reproducibility challenge. It began as a real recovery workflow involving Android devices, a Windows laptop and an external drive.
 
